@@ -50,16 +50,17 @@ nav.top .wm { font-size: 28px; text-decoration: none; }
     radial-gradient(ellipse at 50% 55%, #fff8ea, transparent 65%); }
 .hero .corner { position: absolute; font: 800 12px/1.5 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--navy); }
 .hero .c-tl { left: 4vw; top: 110px; } .hero .c-tr { right: 4vw; top: 110px; text-align: right; }
-.stagewm { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 3vw; line-height: .8; }
-.stagewm .big { font: 700 clamp(96px, 21vw, 330px)/.8 var(--round); letter-spacing: -.06em; color: var(--navy); display: inline-block; position: relative; }
+.stagewm { position: relative; text-align: center; line-height: .8; }
+.stagewm .big { font: 700 clamp(104px, 25vw, 390px)/.8 var(--round); letter-spacing: -.05em; color: var(--navy); display: inline-block; position: relative; white-space: nowrap; }
 .stagewm .big .fork { width: .22em; }
-.plate { position: relative; flex: none; width: clamp(170px, 26vw, 400px); aspect-ratio: 1; border-radius: 50%;
-  background: #fff; padding: 3%; box-shadow: 0 40px 70px -30px rgba(23,26,70,.6), 0 0 0 10px rgba(255,255,255,.6); z-index: 2; }
+/* the plate IS the "a": a round platter sitting on the baseline at x-height size */
+.plate { display: inline-block; width: .6em; height: .6em; margin: 0 .035em 0 .05em; border-radius: 50%; vertical-align: baseline; position: relative; z-index: 2;
+  background: #fff; padding: .025em; box-shadow: 0 .06em .12em -.05em rgba(23,26,70,.55), 0 0 0 .012em rgba(38,42,107,.15); }
 .plate img { width: 100%; height: 100%; border-radius: 50%; display: block; }
 .note { position: absolute; z-index: 3; font: 400 28px/1 var(--hand); color: var(--tomato); white-space: nowrap; }
 .note svg { display: block; width: 70px; height: 40px; }
-.n1 { right: calc(clamp(170px, 26vw, 400px) - 40px); top: -14%; } .n1 svg { transform: scaleX(-1) rotate(10deg); margin-left: auto; }
-.n2 { right: calc(clamp(170px, 26vw, 400px) * .55); bottom: -26%; } .n2 svg { transform: rotate(180deg); }
+.n1 { left: calc(50% + 2%); top: -18%; } .n1 svg { transform: scaleX(-1) rotate(10deg); }
+.n2 { right: calc(50% + 6%); bottom: -20%; text-align: right; } .n2 svg { margin-left: auto; transform: rotate(180deg); }
 .hero .under { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-top: clamp(70px, 9vw, 130px); flex-wrap: wrap; }
 .hero .under h1 { margin: 0; font: 500 clamp(24px, 2.6vw, 36px)/1.2 var(--serif); max-width: 22em; }
 .hero .under h1 em { color: var(--tomato); }
@@ -163,7 +164,7 @@ footer .wm { color: #fff; font-size: 30px; }
   .drawer a { text-decoration: none; padding: 12px 0; border-bottom: 1px solid #eee3cc; font: 500 20px var(--serif); }
   .hero .corner { display: none; }
   .note { font-size: 21px; } .note svg { width: 46px; height: 28px; }
-  .stagewm { flex-direction: column; gap: 26px; } .n1, .n2 { display: none; }
+  .n1, .n2 { display: none; }
   .row, .school .grid, .contact .grid { grid-template-columns: 1fr; gap: 28px; }
   .row:nth-child(even) .pic { order: 0; }
   .row { margin-top: 50px; }
@@ -189,8 +190,7 @@ footer .wm { color: #fff; font-size: 30px; }
   <div class="corner c-tr">Accra, Ghana<br>since 1968</div>
   <div class="wrap">
     <div class="stagewm">
-      <span class="big" aria-label="flair">fla<svg class="fork" viewBox="0 0 10 36" aria-hidden="true"><path d="M2 1 v10 M5 1 v10 M8 1 v10 M2 11 q3 5 6 0 M5 14 v21" fill="none" stroke="#262a6b" stroke-width="1.6" stroke-linecap="round"/></svg>r</span>
-      <div class="plate" id="plate"><img src="img/plate.png" alt="A Flair salad platter with eggs, olives and fresh vegetables"></div>
+      <span class="big" aria-label="flair">fl<span class="plate" id="plate"><img src="img/plate.png" alt="A Flair salad platter, standing in for the letter a"></span><svg class="fork" viewBox="0 0 10 36" aria-hidden="true"><path d="M2 1 v10 M5 1 v10 M8 1 v10 M2 11 q3 5 6 0 M5 14 v21" fill="none" stroke="#262a6b" stroke-width="1.6" stroke-linecap="round"/></svg>r</span>
       <div class="note n1">since 1968<svg viewBox="0 0 70 40" aria-hidden="true"><path d="M4 6 C30 4 50 14 62 34 M62 34 l-10 -2 M62 34 l1 -10" fill="none" stroke="#c8452f" stroke-width="2.4" stroke-linecap="round"/></svg></div>
       <div class="note n2"><svg viewBox="0 0 70 40" aria-hidden="true"><path d="M4 6 C30 4 50 14 62 34 M62 34 l-10 -2 M62 34 l1 -10" fill="none" stroke="#c8452f" stroke-width="2.4" stroke-linecap="round"/></svg>cooked in Cantonments</div>
     </div>
@@ -322,11 +322,10 @@ footer .wm { color: #fff; font-size: 30px; }
   gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     gsap.timeline({ delay: .2 })
       .from('.stagewm .big', { yPercent: 30, opacity: 0, duration: 1, ease: 'power4.out' })
-      .from('#plate', { scale: .3, rotate: -120, opacity: 0, duration: 1.2, ease: 'back.out(1.4)' }, .35)
+      .from('#plate', { scale: 0, rotate: -120, duration: 1.1, ease: 'back.out(1.6)' }, .45)
       .from('.note', { opacity: 0, y: 10, duration: .5, stagger: .2 }, 1.2)
       .from('.hero .under > *, .hero .corner', { y: 20, opacity: 0, duration: .6, stagger: .1 }, .9);
     gsap.to('#plate img', { rotate: 360, duration: 90, repeat: -1, ease: 'none' });
-    gsap.to('#plate', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     document.querySelectorAll('.stat b[data-n]').forEach(b => { const n = +b.dataset.n, o = { v: n === 1968 ? 1900 : 0 };
       gsap.to(o, { v: n, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: b, start: 'top 85%', once: true }, onUpdate: () => b.textContent = Math.round(o.v) }); });
     gsap.from('.story p.big', { y: 30, opacity: 0, duration: .9, scrollTrigger: { trigger: '.story', start: 'top 75%', once: true } });
