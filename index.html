@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Flair Catering | Catering · Events · Training in Accra since 1968</title>
-<meta name="description" content="Flair Catering Services, Accra: the first privately owned catering company in Ghana, since 1968. Weddings, funerals, office lunches and small chops, rooftop and garden venues on Josif Broz Tito Avenue, and cooking classes at the Flair school.">
+<meta name="description" content="Flair Catering Services, Accra: one of Ghana's first privately owned catering companies, since 1968. Weddings, funerals, daily lunch and pastries, rooftop and garden venues on Josif Broz Tito Avenue, and cooking classes at the Flair school.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Comfortaa:wght@700&family=Rethink+Sans:wght@400;500;700;800&family=Gochi+Hand&display=swap">
 <style>
@@ -50,16 +50,16 @@ nav.top .wm { font-size: 28px; text-decoration: none; }
     radial-gradient(ellipse at 50% 55%, #fff8ea, transparent 65%); }
 .hero .corner { position: absolute; font: 800 12px/1.5 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--navy); }
 .hero .c-tl { left: 4vw; top: 110px; } .hero .c-tr { right: 4vw; top: 110px; text-align: right; }
-.stagewm { position: relative; text-align: center; line-height: .8; }
-.stagewm .big { font: 700 clamp(120px, 27vw, 420px)/.8 var(--round); letter-spacing: -.06em; color: var(--navy); display: inline-block; position: relative; }
+.stagewm { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 3vw; line-height: .8; }
+.stagewm .big { font: 700 clamp(96px, 21vw, 330px)/.8 var(--round); letter-spacing: -.06em; color: var(--navy); display: inline-block; position: relative; }
 .stagewm .big .fork { width: .22em; }
-.plate { position: absolute; left: 50%; top: 50%; width: clamp(210px, 30vw, 440px); aspect-ratio: 1; transform: translate(-50%, -46%); border-radius: 50%;
+.plate { position: relative; flex: none; width: clamp(170px, 26vw, 400px); aspect-ratio: 1; border-radius: 50%;
   background: #fff; padding: 3%; box-shadow: 0 40px 70px -30px rgba(23,26,70,.6), 0 0 0 10px rgba(255,255,255,.6); z-index: 2; }
 .plate img { width: 100%; height: 100%; border-radius: 50%; display: block; }
 .note { position: absolute; z-index: 3; font: 400 28px/1 var(--hand); color: var(--tomato); white-space: nowrap; }
 .note svg { display: block; width: 70px; height: 40px; }
-.n1 { left: calc(50% + clamp(120px, 16vw, 250px)); top: 8%; } .n1 svg { transform: scaleX(-1) rotate(10deg); }
-.n2 { right: calc(50% + clamp(120px, 16vw, 250px)); bottom: 4%; text-align: right; } .n2 svg { margin-left: auto; transform: rotate(180deg); }
+.n1 { right: calc(clamp(170px, 26vw, 400px) - 40px); top: -14%; } .n1 svg { transform: scaleX(-1) rotate(10deg); margin-left: auto; }
+.n2 { right: calc(clamp(170px, 26vw, 400px) * .55); bottom: -26%; } .n2 svg { transform: rotate(180deg); }
 .hero .under { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-top: clamp(70px, 9vw, 130px); flex-wrap: wrap; }
 .hero .under h1 { margin: 0; font: 500 clamp(24px, 2.6vw, 36px)/1.2 var(--serif); max-width: 22em; }
 .hero .under h1 em { color: var(--tomato); }
@@ -163,7 +163,7 @@ footer .wm { color: #fff; font-size: 30px; }
   .drawer a { text-decoration: none; padding: 12px 0; border-bottom: 1px solid #eee3cc; font: 500 20px var(--serif); }
   .hero .corner { display: none; }
   .note { font-size: 21px; } .note svg { width: 46px; height: 28px; }
-  .n1 { top: -14%; left: 54%; } .n2 { bottom: -22%; right: 52%; }
+  .stagewm { flex-direction: column; gap: 26px; } .n1, .n2 { display: none; }
   .row, .school .grid, .contact .grid { grid-template-columns: 1fr; gap: 28px; }
   .row:nth-child(even) .pic { order: 0; }
   .row { margin-top: 50px; }
@@ -191,18 +191,18 @@ footer .wm { color: #fff; font-size: 30px; }
     <div class="stagewm">
       <span class="big" aria-label="flair">fla<svg class="fork" viewBox="0 0 10 36" aria-hidden="true"><path d="M2 1 v10 M5 1 v10 M8 1 v10 M2 11 q3 5 6 0 M5 14 v21" fill="none" stroke="#262a6b" stroke-width="1.6" stroke-linecap="round"/></svg>r</span>
       <div class="plate" id="plate"><img src="img/plate.png" alt="A Flair salad platter with eggs, olives and fresh vegetables"></div>
-      <div class="note n1">fresh for every event<svg viewBox="0 0 70 40" aria-hidden="true"><path d="M4 6 C30 4 50 14 62 34 M62 34 l-10 -2 M62 34 l1 -10" fill="none" stroke="#c8452f" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div class="note n1">since 1968<svg viewBox="0 0 70 40" aria-hidden="true"><path d="M4 6 C30 4 50 14 62 34 M62 34 l-10 -2 M62 34 l1 -10" fill="none" stroke="#c8452f" stroke-width="2.4" stroke-linecap="round"/></svg></div>
       <div class="note n2"><svg viewBox="0 0 70 40" aria-hidden="true"><path d="M4 6 C30 4 50 14 62 34 M62 34 l-10 -2 M62 34 l1 -10" fill="none" stroke="#c8452f" stroke-width="2.4" stroke-linecap="round"/></svg>cooked in Cantonments</div>
     </div>
     <div class="under">
-      <h1>Ghana's first private catering company, cooking for <em>weddings, funerals and offices</em> since 1968.</h1>
+      <h1>One of Ghana's first privately owned catering companies, cooking for <em>weddings, funerals and events</em> since 1968.</h1>
       <div class="ctas"><a class="btn" href="#contact">Request a menu →</a><a class="btn ghost" href="#occasions">See what we cater</a></div>
     </div>
   </div>
 </header>
 
 <section class="story"><div class="wrap">
-  <p class="big">We have cooked for Accra for over fifty years: <mark>wedding receptions for hundreds</mark>, funerals that feed the whole family house, <mark>the office lunch on a busy Friday</mark>, and the students who learned in our kitchen and became <mark>caterers themselves.</mark></p>
+  <p class="big">Since 1968 Flair has cooked for Accra: <mark>wedding receptions</mark>, funerals and family gatherings, <mark>lunch served daily</mark>, and the students who trained in our kitchen and became <mark>caterers themselves.</mark></p>
   <div class="stats">
     <div class="stat"><b data-n="1968">1968</b><span>Founded in Accra</span></div>
     <div class="stat"><b data-n="204">204</b><span>Google reviews</span></div>
@@ -214,26 +214,26 @@ footer .wm { color: #fff; font-size: 30px; }
   <div class="head"><div class="kick">Catering</div><h2>every table, <em>every occasion</em></h2></div>
   <div class="row">
     <div class="pic"><img src="img/garden.jpg" alt="Flair garden marquee laid for a wedding reception" loading="lazy"></div>
-    <div><h3>Weddings</h3><p>Receptions in our garden or at your venue: buffet or plated, with the small chops guests talk about afterwards.</p>
-      <div class="tags"><span>Buffet or plated</span><span>Small chops</span><span>Our venue or yours</span></div>
+    <div><h3>Weddings</h3><p>Receptions in our garden marquee or at your venue, buffet or plated.</p>
+      <div class="tags"><span>Buffet or plated</span><span>Garden marquee</span></div>
       <a class="btn ghost wa" data-o="a wedding">Ask for a wedding menu →</a></div>
   </div>
   <div class="row">
     <div class="pic"><img src="img/packs2.jpg" alt="Rows of Flair packed meals ready for an event" loading="lazy"></div>
-    <div><h3>Funerals &amp; memorials</h3><p>Large crowds served with care: packed meals by the hundred, delivered and ready on time.</p>
-      <div class="tags"><span>Packed meals</span><span>Large numbers</span><span>Delivery</span></div>
+    <div><h3>Funerals &amp; memorials</h3><p>Packed meals for large gatherings, prepared in our kitchen.</p>
+      <div class="tags"><span>Packed meals</span><span>Large gatherings</span></div>
       <a class="btn ghost wa" data-o="a funeral or memorial">Ask for a menu →</a></div>
   </div>
   <div class="row">
     <div class="pic"><img src="img/jollof.jpg" alt="Flair party jollof with vegetables" loading="lazy" style="object-position:50% 60%"></div>
-    <div><h3>Offices &amp; corporate</h3><p>Daily lunch, meetings, launches and end-of-year parties for your team.</p>
-      <div class="tags"><span>Daily lunch</span><span>Meetings</span><span>End-of-year parties</span></div>
+    <div><h3>Offices &amp; corporate</h3><p>Lunch served daily, and packed meals for meetings and office events.</p>
+      <div class="tags"><span>Daily lunch</span><span>Packed meals</span><span>Office events</span></div>
       <a class="btn ghost wa" data-o="an office or corporate event">Ask for a corporate menu →</a></div>
   </div>
   <div class="row">
     <div class="pic"><img src="img/pastries.jpg" alt="Flair pastries, doughnuts and small chops" loading="lazy" style="object-position:50% 40%"></div>
-    <div><h3>Parties &amp; small chops</h3><p>Birthdays, church events and naming ceremonies: meat pies, doughnuts and party trays from our pastry kitchen.</p>
-      <div class="tags"><span>Meat pies</span><span>Doughnuts</span><span>Party trays</span></div>
+    <div><h3>Parties &amp; small chops</h3><p>Meat pies, doughnuts and pastries from our pastry kitchen, for birthdays and parties.</p>
+      <div class="tags"><span>Meat pies</span><span>Doughnuts</span><span>Pastries</span></div>
       <a class="btn ghost wa" data-o="a party">Order small chops →</a></div>
   </div>
 </div></section>
@@ -256,11 +256,11 @@ footer .wm { color: #fff; font-size: 30px; }
     <div>
       <div class="kick">Training</div>
       <h2>Learn to cook <em>the Flair way</em></h2>
-      <p>For more than fifty years Flair has trained cooks, caterers and home chefs. Classes are hands-on, in the same kitchen that serves our events.</p>
+      <p>Flair has run a training school alongside its catering since 1968. Classes are hands-on, in a fully equipped training kitchen.</p>
       <ul class="lessons">
-        <li>Cooking classes <small>Ghanaian &amp; continental</small></li>
-        <li>Pastry &amp; baking <small>pies, doughnuts, cakes</small></li>
-        <li>Summer catering class <small>for students &amp; new caterers</small></li>
+        <li>Cooking classes</li>
+        <li>Pastry &amp; baking</li>
+        <li>Summer catering class</li>
       </ul>
       <a class="btn sun wa" data-o="the next cooking class">Ask about the next class →</a>
     </div>
