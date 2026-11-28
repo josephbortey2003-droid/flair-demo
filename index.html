@@ -54,9 +54,12 @@ nav.top .wm { font-size: 28px; text-decoration: none; }
 .stagewm .big { font: 700 clamp(104px, 25vw, 390px)/.8 var(--round); letter-spacing: -.05em; color: var(--navy); display: inline-block; position: relative; white-space: nowrap; }
 .stagewm .big .fork { width: .22em; }
 /* the plate IS the "a": a round platter sitting on the baseline at x-height size */
-.plate { display: inline-block; width: .6em; height: .6em; margin: 0 .035em 0 .05em; border-radius: 50%; vertical-align: baseline; position: relative; z-index: 2;
+.plate { display: inline-block; width: .64em; height: .64em; margin: 0 .11em 0 .05em; border-radius: 50%; vertical-align: baseline; position: relative; z-index: 2;
   background: #fff; padding: .025em; box-shadow: 0 .06em .12em -.05em rgba(23,26,70,.55), 0 0 0 .012em rgba(38,42,107,.15); }
 .plate img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+/* the stem that turns the round plate into a lowercase "a" (same weight and rounded ends as the other letters) */
+.plate::after { content: ""; position: absolute; z-index: -1; left: calc(100% - .085em); top: .02em; bottom: 0; width: .125em;
+  background: var(--navy); border-radius: .07em; }
 .note { position: absolute; z-index: 3; font: 400 28px/1 var(--hand); color: var(--tomato); white-space: nowrap; }
 .note svg { display: block; width: 70px; height: 40px; }
 .n1 { left: calc(50% + 2%); top: -18%; } .n1 svg { transform: scaleX(-1) rotate(10deg); }
