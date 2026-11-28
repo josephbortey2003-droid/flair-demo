@@ -5,358 +5,312 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Flair Catering | Catering · Events · Training in Accra since 1968</title>
-<meta name="description" content="Flair Catering Services, Accra: the first privately owned catering company in Ghana, since 1968. Event catering, packed meals and small chops, rooftop and garden venues on Josif Broz Tito Avenue, and cooking classes at the Flair school.">
+<meta name="description" content="Flair Catering Services, Accra: the first privately owned catering company in Ghana, since 1968. Weddings, funerals, office lunches and small chops, rooftop and garden venues on Josif Broz Tito Avenue, and cooking classes at the Flair school.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Comfortaa:wght@600;700&family=Rethink+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Comfortaa:wght@700&family=Rethink+Sans:wght@400;500;700;800&family=Gochi+Hand&display=swap">
 <style>
-/* Flair Catering: brand from THEIR logo + venue: lowercase navy "flair" with a fork, tagline Catering · Events · Training,
-   since 1968, rooftop under fairy lights, garden marquee, a training kitchen in chef's whites.
-   Structure (new for us): hero is a printed TRI-FOLD MENU that opens into Catering | cover | Training; an event "place card"
-   planner -> WhatsApp; venues at night under fairy lights; the Flair school on chef's gingham; food laid out on a damask
-   tablecloth; a sepia heritage strip 1968 -> today; contact on a creased napkin. Lora + Comfortaa (wordmark) + Rethink Sans. */
-:root { --navy: #262a6b; --navy-d: #181b4a; --ink: #1f2140; --cream: #f7f2e7; --paper: #fffdf7; --linen: #efe8d8; --saffron: #e39a2d;
-  --tomato: #c8452f; --mute: #66657a; --gold: #d9b46a;
-  --serif: "Lora", Georgia, serif; --round: "Comfortaa", "Varela Round", sans-serif; --sans: "Rethink Sans", system-ui, sans-serif; }
+/* Flair v2 (user asked for a new template). Scouted Nov 28 on the Framer marketplace and mixed:
+   Fournil (giant wordmark with the food set into it), Big Table (manifesto paragraph with highlighted phrases, stat row,
+   occasion rows with tag chips, full-bleed venue with a giant word, scalloped edges), Tomahawk (dark section, italic serif).
+   Brand from THEIR logo: lowercase navy "flair" with a fork, Catering · Events · Training, since 1968.
+   Textures: paper grain (hero), linen weave (story), gingham strips (occasions), fairy-light photo (venue),
+   chalkboard + chalk doodles (school), saffron band (reviews), creased napkin (contact). */
+:root { --navy: #262a6b; --navy-d: #171a46; --ink: #1d1f3d; --cream: #f6efe1; --paper: #fffcf5; --saffron: #e39a2d; --tomato: #c8452f;
+  --mute: #6a6878; --chalk: #2c3330;
+  --serif: "Lora", Georgia, serif; --round: "Comfortaa", sans-serif; --sans: "Rethink Sans", system-ui, sans-serif; --hand: "Gochi Hand", cursive; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
-.kick { font: 700 12px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--tomato); }
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; background: var(--navy); color: #fff; text-decoration: none;
-  font: 700 15px/1 var(--sans); border: 2px solid var(--navy); cursor: pointer; }
-.btn:hover { background: var(--navy-d); }
-.btn.ghost { background: transparent; color: var(--navy); }
+.wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+h2, h3 { font-family: var(--serif); font-weight: 500; }
+.kick { font: 800 12px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--tomato); }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 999px; background: var(--navy); color: #fff; text-decoration: none;
+  font: 700 15px/1 var(--sans); border: 2px solid var(--navy); cursor: pointer; transition: transform .2s; }
+.btn:hover { transform: translateY(-2px); }
 .btn.sun { background: var(--saffron); border-color: var(--saffron); color: var(--navy-d); }
-.word { font: 700 1em/1 var(--round); letter-spacing: -.02em; color: var(--navy); display: inline-flex; align-items: flex-end; }
-.word svg { height: .78em; width: .28em; margin: 0 .01em .02em; }
+.btn.ghost { background: transparent; color: var(--navy); }
+.fork { display: inline-block; height: .78em; width: .28em; vertical-align: -.02em; }
+.wm { font: 700 1em/1 var(--round); letter-spacing: -.035em; color: var(--navy); white-space: nowrap; }
 
-/* NAV */
-nav.top { position: sticky; top: 0; z-index: 30; background: rgba(247,242,231,.94); backdrop-filter: blur(8px); border-bottom: 1px solid #e2d8c2; }
-nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 14px; }
-nav.top .logo { text-decoration: none; display: flex; flex-direction: column; line-height: 1; }
-nav.top .logo .word { font-size: 34px; }
-nav.top .logo small { font: 700 8.5px/1 var(--sans); letter-spacing: .3em; color: var(--mute); margin-top: 5px; }
-.links { display: flex; gap: 24px; font-size: 15px; font-weight: 500; }
+/* NAV: floating pill */
+nav.top { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 40; width: min(1100px, 100% - 24px);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 22px; border-radius: 999px;
+  background: rgba(255,252,245,.86); backdrop-filter: blur(10px); box-shadow: 0 10px 30px -18px rgba(23,26,70,.5); border: 1px solid rgba(38,42,107,.12); }
+nav.top .wm { font-size: 28px; text-decoration: none; }
+.links { display: flex; gap: 22px; font: 500 15px var(--sans); }
 .links a { text-decoration: none; } .links a:hover { color: var(--tomato); }
-.menu-btn { display: none; white-space: nowrap; background: none; border: 2px solid var(--navy); color: var(--navy); border-radius: 999px; padding: 9px 14px; font: 700 13px var(--sans); cursor: pointer; }
+.menu-btn { display: none; white-space: nowrap; background: var(--navy); color: #fff; border: 0; border-radius: 999px; padding: 11px 16px; font: 700 13px var(--sans); cursor: pointer; }
 .drawer { display: none; }
 
-/* HERO: linen tablecloth + a tri-fold menu that opens */
-.hero { position: relative; overflow: hidden; padding: 56px 0 70px;
-  background-color: var(--linen);
-  background-image: repeating-linear-gradient(0deg, rgba(120,100,60,.06) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(120,100,60,.06) 0 1px, transparent 1px 4px),
-    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.7), transparent 60%); }
-.hero .lede { text-align: center; max-width: 40em; margin: 0 auto 34px; }
-.hero h1 { margin: 10px 0 8px; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.08; }
-.hero h1 em { color: var(--tomato); }
-.hero .lede p { color: var(--mute); margin: 0; }
-.menu { display: grid; grid-template-columns: 1fr 1.1fr 1fr; max-width: 1040px; margin: 0 auto; perspective: 1800px; }
-.panel { background: var(--paper); min-height: 520px; padding: 26px; position: relative; box-shadow: 0 30px 50px -30px rgba(31,33,64,.45);
-  border: 1px solid #e7dcc4; display: flex; flex-direction: column; }
-.panel::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(38,42,107,.25); pointer-events: none; }
-.panel.l { transform-origin: right center; } .panel.r { transform-origin: left center; }
-.panel .ph { height: 230px; margin: -6px -6px 18px; overflow: hidden; }
-.panel .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.panel h2 { margin: 0 0 6px; font-size: 30px; }
-.panel h2 small { display: block; font: 700 11px var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--tomato); margin-bottom: 6px; }
-.panel ul { margin: 6px 0 18px; padding: 0; list-style: none; }
-.panel li { padding: 7px 0; border-bottom: 1px dotted #cfc4ab; display: flex; justify-content: space-between; gap: 10px; font-size: 15.5px; }
-.panel li span { color: var(--mute); font-size: 13.5px; }
-.panel .go { margin-top: auto; align-self: flex-start; font: 700 14px var(--sans); color: var(--navy); text-decoration: none; border-bottom: 2px solid var(--saffron); }
-.panel.c { z-index: 2; background: var(--navy); color: #fff; text-align: center; justify-content: center; align-items: center;
-  background-image: radial-gradient(circle at 50% 30%, rgba(255,255,255,.08), transparent 60%),
-    repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 10px); border-color: var(--navy); }
-.panel.c::after { border-color: rgba(217,180,106,.55); inset: 14px; }
-.panel.c .word { color: #fff; font-size: clamp(70px, 9vw, 112px); }
-.panel.c .tag { font: 700 12px var(--sans); letter-spacing: .32em; text-transform: uppercase; color: #d8d9f0; margin-top: 12px; }
-.panel.c .since { font: italic 500 22px var(--serif); color: var(--gold); margin: 26px 0 6px; }
-.panel.c p { color: #c9cbe6; max-width: 20em; margin: 0 auto 24px; font-size: 15.5px; }
-.panel.c .btn { background: var(--saffron); border-color: var(--saffron); color: var(--navy-d); }
-.hint { text-align: center; font: 700 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); margin-top: 22px; }
+/* HERO: Fournil-style giant wordmark with the plate set into it */
+.hero { position: relative; overflow: hidden; min-height: 100vh; min-height: 100svh; display: grid; align-content: center; padding: 110px 0 60px;
+  background-color: var(--cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 55%, #fff8ea, transparent 65%); }
+.hero .corner { position: absolute; font: 800 12px/1.5 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--navy); }
+.hero .c-tl { left: 4vw; top: 110px; } .hero .c-tr { right: 4vw; top: 110px; text-align: right; }
+.stagewm { position: relative; text-align: center; line-height: .8; }
+.stagewm .big { font: 700 clamp(120px, 27vw, 420px)/.8 var(--round); letter-spacing: -.06em; color: var(--navy); display: inline-block; position: relative; }
+.stagewm .big .fork { width: .22em; }
+.plate { position: absolute; left: 50%; top: 50%; width: clamp(210px, 30vw, 440px); aspect-ratio: 1; transform: translate(-50%, -46%); border-radius: 50%;
+  background: #fff; padding: 3%; box-shadow: 0 40px 70px -30px rgba(23,26,70,.6), 0 0 0 10px rgba(255,255,255,.6); z-index: 2; }
+.plate img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.note { position: absolute; z-index: 3; font: 400 28px/1 var(--hand); color: var(--tomato); white-space: nowrap; }
+.note svg { display: block; width: 70px; height: 40px; }
+.n1 { left: calc(50% + clamp(120px, 16vw, 250px)); top: 8%; } .n1 svg { transform: scaleX(-1) rotate(10deg); }
+.n2 { right: calc(50% + clamp(120px, 16vw, 250px)); bottom: 4%; text-align: right; } .n2 svg { margin-left: auto; transform: rotate(180deg); }
+.hero .under { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-top: 34px; flex-wrap: wrap; }
+.hero .under h1 { margin: 0; font: 500 clamp(24px, 2.6vw, 36px)/1.2 var(--serif); max-width: 22em; }
+.hero .under h1 em { color: var(--tomato); }
+.hero .ctas { display: flex; gap: 10px; flex-wrap: wrap; }
 
-/* PLANNER: navy damask napkin */
-.plan { position: relative; overflow: hidden; padding: 90px 0; color: #fff; background-color: var(--navy);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1.4'%3E%3Cpath d='M40 8 C52 22 52 30 40 40 C28 30 28 22 40 8Z'/%3E%3Cpath d='M40 72 C52 58 52 50 40 40 C28 50 28 58 40 72Z'/%3E%3Cpath d='M8 40 C22 28 30 28 40 40 C30 52 22 52 8 40Z'/%3E%3Cpath d='M72 40 C58 28 50 28 40 40 C50 52 58 52 72 40Z'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 80px 80px; }
-.plan .kick { color: var(--gold); }
-.plan h2, .venues h2, .school h2, .table h2, .heritage h2, .contact h2 { margin: 12px 0 10px; font-size: clamp(34px, 4.2vw, 52px); line-height: 1.08; }
-.plan .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: center; }
-.plan .lead { color: #c9cbe6; max-width: 32em; }
-.q { margin-top: 20px; }
-.q > b { display: block; font: 700 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { border: 1.5px solid rgba(255,255,255,.4); background: transparent; color: #fff; border-radius: 999px; padding: 9px 15px; font: 500 14.5px var(--sans); cursor: pointer; }
-.chip.on { background: #fff; color: var(--navy); border-color: #fff; }
-.range { display: flex; align-items: center; gap: 14px; }
-.range input { flex: 1; accent-color: var(--saffron); }
-.range output { font: 600 26px var(--serif); min-width: 3.5em; }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
-.row2 label { font: 700 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); display: grid; gap: 8px; }
-.row2 input, .row2 select { font: 400 16px var(--sans); padding: 11px 12px; border-radius: 10px; border: 0; color: var(--ink); }
-.tent { perspective: 900px; }
-.card { background: var(--paper); color: var(--ink); padding: 34px 30px 30px; text-align: center; position: relative; transform-origin: 50% 0;
-  box-shadow: 0 30px 50px -24px rgba(0,0,0,.6); border-top: 2px dashed #cfc4ab; }
-.card::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 26px; background: linear-gradient(rgba(0,0,0,.08), transparent); }
-.card .word { font-size: 40px; }
-.card .ev { font: italic 500 30px/1.15 var(--serif); margin: 14px 0 4px; }
-.card dl { margin: 18px 0 22px; display: grid; gap: 8px; text-align: left; }
-.card dl div { display: flex; justify-content: space-between; border-bottom: 1px dotted #cfc4ab; padding-bottom: 6px; gap: 12px; }
-.card dt { font: 700 11px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
-.card dd { margin: 0; font-weight: 500; text-align: right; }
+/* STORY: Big Table manifesto on navy linen */
+.story { position: relative; padding: 100px 0 80px; color: #eef0ff; background-color: var(--navy);
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 5px), repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 5px); }
+.story::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 22px;
+  background: radial-gradient(circle at 11px 0, var(--cream) 11px, transparent 12px) 0 0 / 22px 22px repeat-x; }
+.story p.big { font: 500 clamp(24px, 3.1vw, 42px)/1.35 var(--serif); text-align: center; max-width: 30em; margin: 0 auto; }
+.story p.big mark { background: none; color: var(--saffron); font-style: italic; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 60px auto 0; max-width: 900px; border-top: 1px solid rgba(255,255,255,.15); }
+.stat { text-align: center; padding: 26px 10px 0; border-left: 1px solid rgba(255,255,255,.15); }
+.stat:first-child { border-left: 0; }
+.stat b { display: block; font: 800 clamp(40px, 5vw, 64px)/1 var(--sans); color: var(--saffron); letter-spacing: -.02em; }
+.stat span { font: 800 11.5px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: #b9bce6; }
 
-/* VENUES: night sky with fairy lights */
-.venues { position: relative; overflow: hidden; padding: 90px 0; color: #fff; background-color: #0f1131;
-  background-image: radial-gradient(circle, rgba(255,214,140,.95) 0 1.3px, transparent 2.4px), radial-gradient(circle, rgba(255,214,140,.55) 0 1px, transparent 2px);
-  background-size: 46px 30px, 31px 47px; background-position: 0 0, 17px 11px; }
-.venues::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,17,49,.2), #0f1131 85%); }
-.venues .wrap { position: relative; }
-.venues .kick { color: var(--gold); }
-.venues p.lead { color: #c9cbe6; max-width: 34em; }
-.vgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 34px; }
-.venue { position: relative; overflow: hidden; border-radius: 4px; min-height: 420px; display: flex; align-items: flex-end; }
-.venue img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.venue .cap { position: relative; width: 100%; padding: 70px 24px 22px; background: linear-gradient(transparent, rgba(10,11,35,.92)); }
-.venue h3 { margin: 0 0 4px; font-size: 30px; }
-.venue p { margin: 0; color: #d8d9f0; font-size: 15.5px; }
-.strands { position: absolute; left: 0; right: 0; top: 0; height: 60px; pointer-events: none; }
+/* OCCASIONS: rows with gingham strips */
+.occ { position: relative; padding: 100px 0; background: var(--paper); }
+.occ::before, .occ::after { content: ""; position: absolute; left: 0; right: 0; height: 16px;
+  background: linear-gradient(90deg, rgba(200,69,47,.5) 50%, transparent 50%) 0 0 / 16px 16px, linear-gradient(rgba(200,69,47,.5) 50%, rgba(255,255,255,.4) 50%) 0 0 / 16px 16px; }
+.occ::before { top: 0; } .occ::after { bottom: 0; }
+.occ .head { text-align: center; margin-bottom: 50px; }
+.occ .head h2 { font: 800 clamp(42px, 7vw, 100px)/.95 var(--sans); letter-spacing: -.03em; color: var(--navy); margin: 12px 0 0; text-transform: lowercase; }
+.occ .head h2 em { font: italic 500 1em var(--serif); color: var(--tomato); letter-spacing: -.01em; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 70px; }
+.row:nth-child(even) .pic { order: 2; }
+.row .pic { border-radius: 26px; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 30px 50px -30px rgba(23,26,70,.5); }
+.row .pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
+.row:hover .pic img { transform: scale(1.04); }
+.row h3 { margin: 0 0 12px; font: 800 clamp(34px, 4vw, 54px)/1 var(--sans); letter-spacing: -.02em; color: var(--tomato); }
+.row p { color: var(--mute); font-size: 18px; margin: 0 0 18px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.tags span { background: #f0e7d4; border-radius: 999px; padding: 7px 14px; font: 500 14px var(--sans); }
 
-/* SCHOOL: chef's gingham */
-.school { position: relative; overflow: hidden; padding: 90px 0; background-color: #fff;
-  background-image: linear-gradient(90deg, rgba(38,42,107,.07) 50%, transparent 50%), linear-gradient(rgba(38,42,107,.07) 50%, transparent 50%);
-  background-size: 34px 34px; }
-.school .grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: center; }
-.school figure { margin: 0; position: relative; }
-.school figure img { width: 100%; display: block; border: 10px solid #fff; box-shadow: 0 24px 44px -24px rgba(31,33,64,.55); max-height: 560px; object-fit: cover; }
-.school figure figcaption { position: absolute; right: -14px; bottom: 26px; background: var(--saffron); color: var(--navy-d); font: 700 13px var(--sans); letter-spacing: .1em; text-transform: uppercase; padding: 10px 14px; }
-.cert { background: var(--paper); border: 1px solid #e2d8c2; padding: 30px; position: relative; }
-.cert::after { content: ""; position: absolute; inset: 8px; border: 2px double rgba(38,42,107,.35); pointer-events: none; }
-.cert ul { margin: 14px 0 22px; padding: 0; list-style: none; display: grid; gap: 10px; }
-.cert li { display: flex; gap: 12px; align-items: baseline; }
-.cert li b { font: 600 18px var(--serif); color: var(--navy); }
-.cert li span { color: var(--mute); font-size: 15px; }
-.cert li::before { content: "✦"; color: var(--saffron); }
+/* VENUE: full-bleed fairy lights with a giant word */
+.venue { position: relative; min-height: 92vh; display: grid; place-items: center; text-align: center; color: #fff; overflow: hidden; background: #0e1030; }
+.venue img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .62; }
+.venue::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 22px; z-index: 2;
+  background: radial-gradient(circle at 11px 22px, var(--chalk) 11px, transparent 12px) 0 0 / 22px 22px repeat-x; }
+.venue .in { position: relative; z-index: 1; padding: 0 20px; }
+.venue .pre { font: 800 clamp(16px, 2vw, 26px) var(--sans); letter-spacing: .3em; text-transform: uppercase; }
+.venue .giant { font: 800 clamp(60px, 13vw, 210px)/.9 var(--sans); letter-spacing: -.04em; color: var(--saffron); text-transform: uppercase; margin: 10px 0 20px; text-shadow: 0 10px 40px rgba(0,0,0,.4); }
+.venue p { max-width: 34em; margin: 0 auto 26px; font-size: 18px; color: #f1eee6; }
+.vchips { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+.vchips span { border: 1.5px solid rgba(255,255,255,.6); border-radius: 999px; padding: 8px 16px; font: 500 14.5px var(--sans); backdrop-filter: blur(3px); }
 
-/* TABLE: food on a damask tablecloth */
-.table { position: relative; overflow: hidden; padding: 90px 0; background-color: var(--paper);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23262a6b' stroke-opacity='.06' stroke-width='1.5'%3E%3Cpath d='M60 10 C80 30 80 45 60 60 C40 45 40 30 60 10Z M60 110 C80 90 80 75 60 60 C40 75 40 90 60 110Z M10 60 C30 40 45 40 60 60 C45 80 30 80 10 60Z M110 60 C90 40 75 40 60 60 C75 80 90 80 110 60Z'/%3E%3Ccircle cx='60' cy='60' r='6'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='120' cy='0' r='10'/%3E%3Ccircle cx='0' cy='120' r='10'/%3E%3Ccircle cx='120' cy='120' r='10'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 120px 120px; }
-.table .head { text-align: center; max-width: 36em; margin: 0 auto 30px; }
-.table .head p { color: var(--mute); }
-.plates { columns: 4 230px; column-gap: 16px; }
-.plates figure { margin: 0 0 16px; break-inside: avoid; background: #fff; padding: 8px 8px 12px; box-shadow: 0 16px 30px -22px rgba(31,33,64,.5); }
-.plates img { width: 100%; display: block; }
-.plates figcaption { font: italic 500 15px var(--serif); color: var(--navy); padding-top: 8px; text-align: center; }
-.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
-.quote { background: #fff; padding: 22px; border-left: 4px solid var(--saffron); box-shadow: 0 12px 26px -20px rgba(31,33,64,.5); }
-.quote p { margin: 0 0 10px; font: italic 500 17px/1.5 var(--serif); }
-.quote b { font: 700 11.5px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
+/* SCHOOL: chalkboard */
+.school { position: relative; overflow: hidden; padding: 100px 0; color: #ecefe9; background-color: var(--chalk);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .04' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E"); }
+.school .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; position: relative; z-index: 1; }
+.school h2 { font-size: clamp(36px, 4.4vw, 58px); line-height: 1.05; margin: 12px 0 14px; }
+.school h2 em { color: #f4d58d; }
+.school .kick { color: #f4d58d; }
+.school p { color: #c9d0c8; }
+.lessons { list-style: none; padding: 0; margin: 22px 0 28px; display: grid; gap: 12px; }
+.lessons li { font: 400 28px/1.1 var(--hand); color: #fff; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.lessons li small { font: 400 15px var(--sans); color: #b8c0b7; }
+.lessons li::before { content: "✓"; font: 400 26px var(--hand); color: #f4d58d; }
+.school figure { margin: 0; position: relative; transform: rotate(2deg); }
+.school figure img { width: 100%; max-height: 560px; object-fit: cover; display: block; border: 12px solid #fff; border-bottom-width: 56px; box-shadow: 0 30px 50px -20px #000; }
+.school figure figcaption { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font: 400 26px var(--hand); color: var(--ink); }
+.doodle { position: absolute; z-index: 0; stroke: rgba(255,255,255,.22); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
-/* HERITAGE: sepia film */
-.heritage { position: relative; overflow: hidden; padding: 80px 0; background-color: #3a2c1f; color: #f3e6cf;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .75 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 50% 40%, #5a4430, #2a1f15 80%); }
-.heritage .kick { color: var(--gold); }
-.years { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 30px; }
-.year { border-top: 2px solid rgba(217,180,106,.6); padding-top: 18px; }
-.year b { display: block; font: 600 54px/1 var(--serif); color: var(--gold); }
-.year p { margin: 10px 0 0; color: #e2d3b8; }
-.aerial { margin-top: 34px; height: 260px; background: url(img/aerial.jpg) center 60% / cover; filter: sepia(.7) contrast(1.05); border: 8px solid #f3e6cf; box-shadow: 0 20px 40px -20px #000; }
+/* REVIEWS: saffron marquee */
+.marq { background: var(--saffron); color: var(--navy-d); overflow: hidden; padding: 22px 0; border-block: 3px solid var(--navy-d); }
+.marq .track { display: inline-flex; gap: 60px; white-space: nowrap; animation: slide 40s linear infinite; font: italic 500 24px var(--serif); }
+.marq .track span::after { content: "★"; font-style: normal; margin-left: 60px; color: var(--navy); }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marq .track { animation: none; } }
 
-/* CONTACT: creased linen napkin */
-.contact { position: relative; overflow: hidden; padding: 90px 0; background-color: var(--linen);
-  background-image: linear-gradient(135deg, transparent 49.7%, rgba(120,100,60,.12) 50%, transparent 50.3%), linear-gradient(45deg, transparent 49.7%, rgba(255,255,255,.6) 50%, transparent 50.3%),
+/* CONTACT: creased napkin + order slip */
+.contact { position: relative; padding: 100px 0; background-color: #efe7d6;
+  background-image: linear-gradient(135deg, transparent 49.7%, rgba(120,100,60,.13) 50%, transparent 50.3%), linear-gradient(45deg, transparent 49.7%, rgba(255,255,255,.7) 50%, transparent 50.3%),
     repeating-linear-gradient(0deg, rgba(120,100,60,.05) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(120,100,60,.05) 0 1px, transparent 1px 4px); }
-.contact .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: stretch; }
-.contact dl { margin: 20px 0 0; display: grid; gap: 14px; }
-.contact dt { font: 700 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--tomato); }
-.contact dd { margin: 4px 0 0; font-size: 17px; }
+.contact .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+.contact h2 { font: 800 clamp(40px, 6vw, 80px)/.95 var(--sans); letter-spacing: -.03em; color: var(--navy); margin: 12px 0 20px; text-transform: lowercase; }
+.contact h2 em { font: italic 500 1em var(--serif); color: var(--tomato); }
+.contact dl { display: grid; gap: 14px; margin: 0 0 24px; }
+.contact dt { font: 800 11.5px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--tomato); }
+.contact dd { margin: 3px 0 0; font-size: 17.5px; }
 .contact dd a { text-decoration: none; border-bottom: 2px solid var(--saffron); }
-.contact iframe { width: 100%; height: 100%; min-height: 360px; border: 10px solid #fff; box-shadow: 0 24px 44px -24px rgba(31,33,64,.5); }
-footer { background: var(--navy-d); color: #aeb0d4; padding: 30px 0; font-size: 14px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.contact iframe { width: 100%; height: 240px; border: 8px solid #fff; display: block; box-shadow: 0 20px 40px -24px rgba(23,26,70,.5); }
+.slip { background: var(--paper); padding: 30px 28px; position: relative; box-shadow: 0 30px 50px -28px rgba(23,26,70,.55); border-top: 3px dashed #d9ccb0; }
+.slip::before { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px;
+  background: linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0 / 16px 12px, linear-gradient(-135deg, var(--paper) 50%, transparent 50%) 0 0 / 16px 12px; }
+.slip h3 { margin: 0 0 4px; font-size: 28px; }
+.slip p { margin: 0 0 18px; color: var(--mute); font-size: 15px; }
+.slip label { display: grid; gap: 6px; font: 800 11.5px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); margin-bottom: 12px; }
+.slip input, .slip select { font: 400 16px var(--sans); padding: 12px 14px; border: 0; border-bottom: 2px solid #d9ccb0; background: #fbf6ea; color: var(--ink); width: 100%; }
+.slip .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+footer { background: var(--navy-d); color: #aeb0d4; padding: 34px 0; font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+footer .wm { color: #fff; font-size: 30px; }
 
 @media (max-width: 900px) {
-  .links, nav.top .btn { display: none; }
+  .links, nav.top > .btn { display: none; }
   .menu-btn { display: inline-block; }
-  .drawer.open { display: grid; position: fixed; inset: 68px 0 auto 0; z-index: 29; background: var(--cream); border-bottom: 1px solid #e2d8c2; padding: 8px 20px 18px; }
-  .drawer a { text-decoration: none; padding: 12px 0; border-bottom: 1px solid #e7dcc4; font: 500 20px var(--serif); }
-  .menu { grid-template-columns: 1fr; gap: 14px; max-width: 520px; }
-  .panel.c { order: -1; min-height: 420px; }
-  .panel { min-height: 0; }
-  .panel.l, .panel.r { transform-origin: center top; }
-  .plan .grid, .school .grid, .contact .grid { grid-template-columns: 1fr; gap: 34px; }
-  .vgrid { grid-template-columns: 1fr; } .venue { min-height: 340px; }
-  .quotes, .years { grid-template-columns: 1fr; }
-  .school figure figcaption { right: 8px; }
+  .drawer.open { display: grid; position: fixed; left: 12px; right: 12px; top: 78px; z-index: 39; background: var(--paper); border-radius: 22px; padding: 10px 22px 16px; box-shadow: 0 20px 40px -20px rgba(23,26,70,.5); }
+  .drawer a { text-decoration: none; padding: 12px 0; border-bottom: 1px solid #eee3cc; font: 500 20px var(--serif); }
+  .hero .corner { display: none; }
+  .note { font-size: 21px; } .note svg { width: 46px; height: 28px; }
+  .n1 { top: -14%; left: 54%; } .n2 { bottom: -22%; right: 52%; }
+  .row, .school .grid, .contact .grid { grid-template-columns: 1fr; gap: 28px; }
+  .row:nth-child(even) .pic { order: 0; }
+  .row { margin-top: 50px; }
+  .stats { grid-template-columns: 1fr; } .stat { border-left: 0; border-bottom: 1px solid rgba(255,255,255,.12); padding-bottom: 20px; }
+  .venue { min-height: 76vh; }
 }
-@media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } .panel .ph { height: 190px; } }
+@media (max-width: 480px) { .slip .two { grid-template-columns: 1fr; } .hero .under h1 { font-size: 22px; } }
 </style>
 <style>body{margin:0}</style>
 </head>
 <body>
 
-<nav class="top"><div class="wrap">
-  <a class="logo" href="#top" aria-label="Flair home"><span class="word">fla<svg viewBox="0 0 10 36" aria-hidden="true"><path d="M2 1 v10 M5 1 v10 M8 1 v10 M2 11 q3 5 6 0 M5 14 v21" fill="none" stroke="#262a6b" stroke-width="1.8" stroke-linecap="round"/></svg>r</span><small>CATERING · EVENTS · TRAINING</small></a>
-  <div class="links"><a href="#plan">Plan an event</a><a href="#venues">Venues</a><a href="#school">Cooking school</a><a href="#table">Our food</a><a href="#contact">Contact</a></div>
-  <a class="btn" href="#plan">Plan your event</a>
+<nav class="top">
+  <a class="wm" href="#top" aria-label="Flair home">fla<svg class="fork" viewBox="0 0 10 36" aria-hidden="true"><path d="M2 1 v10 M5 1 v10 M8 1 v10 M2 11 q3 5 6 0 M5 14 v21" fill="none" stroke="#262a6b" stroke-width="1.8" stroke-linecap="round"/></svg>r</a>
+  <div class="links"><a href="#occasions">Catering</a><a href="#venue">Events</a><a href="#school">Training</a><a href="#contact">Contact</a></div>
+  <a class="btn sun" href="#contact">Request a menu</a>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">☰ Menu</button>
-</div></nav>
-<div class="drawer" id="drawer"><a href="#plan">Plan an event</a><a href="#venues">Venues</a><a href="#school">Cooking school</a><a href="#table">Our food</a><a href="#contact">Contact</a></div>
+</nav>
+<div class="drawer" id="drawer"><a href="#occasions">Catering</a><a href="#venue">Events</a><a href="#school">Training</a><a href="#contact">Request a menu</a></div>
 
-<header class="hero" id="top"><div class="wrap">
-  <div class="lede">
-    <div class="kick">Accra · since 1968</div>
-    <h1>Good food, served with <em>flair</em> for over fifty years.</h1>
-    <p>The first privately owned catering company in Ghana: event catering, our own rooftop and garden venues, and a cooking school.</p>
-  </div>
-  <div class="menu" id="menu">
-    <article class="panel l">
-      <div class="ph"><img src="img/platter.jpg" alt="A Flair buffet platter of salad with eggs and olives"></div>
-      <h2><small>Catering</small>For every occasion</h2>
-      <ul><li>Weddings &amp; receptions <span>buffet · plated</span></li><li>Funerals &amp; memorials <span>large crowds</span></li>
-        <li>Corporate &amp; office lunches <span>packed meals</span></li><li>Parties &amp; church events <span>small chops</span></li></ul>
-      <a class="go" href="#plan">Plan your menu →</a>
-    </article>
-    <article class="panel c">
-      <span class="word">fla<svg viewBox="0 0 10 36" aria-hidden="true"><path d="M2 1 v10 M5 1 v10 M8 1 v10 M2 11 q3 5 6 0 M5 14 v21" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>r</span>
-      <div class="tag">Catering · Events · Training</div>
-      <div class="since">since 1968</div>
-      <p>From intimate dinners to celebrations for hundreds, cooked by a kitchen that has trained Ghana's cooks for generations.</p>
-      <a class="btn" href="#plan">Plan your event →</a>
-    </article>
-    <article class="panel r">
-      <div class="ph"><img src="img/school.jpg" alt="Students in chef's whites at the Flair training kitchen" style="object-position:50% 35%"></div>
-      <h2><small>Training</small>Learn with Flair</h2>
-      <ul><li>Cooking classes <span>short courses</span></li><li>Pastry &amp; baking <span>hands-on</span></li>
-        <li>Summer catering class <span>every year</span></li><li>Flair alumni <span>a proud network</span></li></ul>
-      <a class="go" href="#school">See the school →</a>
-    </article>
-  </div>
-</div></header>
-
-<section class="plan" id="plan"><div class="wrap grid">
-  <div>
-    <div class="kick">Plan an event</div>
-    <h2>Tell us about your event</h2>
-    <p class="lead">Choose the occasion, guests and style. Your event card fills in, and you can send it to our events team on WhatsApp.</p>
-    <div class="q"><b>Occasion</b><div class="chips" id="occ">
-      <button class="chip on">Wedding</button><button class="chip">Funeral / memorial</button><button class="chip">Corporate event</button>
-      <button class="chip">Office lunch</button><button class="chip">Birthday / party</button><button class="chip">Church event</button></div></div>
-    <div class="q"><b>Guests</b><div class="range"><input type="range" id="guests" min="20" max="1000" step="10" value="150" aria-label="Number of guests"><output id="gOut">150</output></div></div>
-    <div class="q"><b>Service style</b><div class="chips" id="sty">
-      <button class="chip on">Buffet</button><button class="chip">Plated</button><button class="chip">Packed meals</button><button class="chip">Small chops &amp; cocktails</button></div></div>
-    <div class="row2">
-      <label>Date<input type="date" id="date"></label>
-      <label>Venue<select id="venue"><option>Flair rooftop terrace</option><option>Flair garden marquee</option><option>My own venue</option></select></label>
+<header class="hero" id="top">
+  <div class="corner c-tl">Catering<br>Events<br>Training</div>
+  <div class="corner c-tr">Accra, Ghana<br>since 1968</div>
+  <div class="wrap">
+    <div class="stagewm">
+      <span class="big" aria-label="flair">fla<svg class="fork" viewBox="0 0 10 36" aria-hidden="true"><path d="M2 1 v10 M5 1 v10 M8 1 v10 M2 11 q3 5 6 0 M5 14 v21" fill="none" stroke="#262a6b" stroke-width="1.6" stroke-linecap="round"/></svg>r</span>
+      <div class="plate" id="plate"><img src="img/plate.png" alt="A Flair salad platter with eggs, olives and fresh vegetables"></div>
+      <div class="note n1">fresh for every event<svg viewBox="0 0 70 40" aria-hidden="true"><path d="M4 6 C30 4 50 14 62 34 M62 34 l-10 -2 M62 34 l1 -10" fill="none" stroke="#c8452f" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div class="note n2"><svg viewBox="0 0 70 40" aria-hidden="true"><path d="M4 6 C30 4 50 14 62 34 M62 34 l-10 -2 M62 34 l1 -10" fill="none" stroke="#c8452f" stroke-width="2.4" stroke-linecap="round"/></svg>cooked in Cantonments</div>
+    </div>
+    <div class="under">
+      <h1>Ghana's first private catering company, cooking for <em>weddings, funerals and offices</em> since 1968.</h1>
+      <div class="ctas"><a class="btn" href="#contact">Request a menu →</a><a class="btn ghost" href="#occasions">See what we cater</a></div>
     </div>
   </div>
-  <div class="tent"><div class="card" id="card">
-    <span class="word">fla<svg viewBox="0 0 10 36" aria-hidden="true"><path d="M2 1 v10 M5 1 v10 M8 1 v10 M2 11 q3 5 6 0 M5 14 v21" fill="none" stroke="#262a6b" stroke-width="1.8" stroke-linecap="round"/></svg>r</span>
-    <div class="ev" id="cOcc">Wedding</div>
-    <div style="color:var(--mute);font-size:14px">Your event card</div>
-    <dl>
-      <div><dt>Guests</dt><dd id="cG">150</dd></div>
-      <div><dt>Style</dt><dd id="cS">Buffet</dd></div>
-      <div><dt>Date</dt><dd id="cD">To be confirmed</dd></div>
-      <div><dt>Venue</dt><dd id="cV">Flair rooftop terrace</dd></div>
-    </dl>
-    <button class="btn sun" id="send" style="width:100%;justify-content:center">Send to Flair on WhatsApp →</button>
-  </div></div>
-</div></section>
+</header>
 
-<section class="venues" id="venues"><div class="wrap">
-  <div class="kick">Events at Flair</div>
-  <h2>Two spaces on Josif Broz Tito Avenue</h2>
-  <p class="lead">Host your event where the food is made: under the lights on our rooftop, or in the garden marquee.</p>
-  <div class="vgrid">
-    <div class="venue"><img src="img/rooftop2.jpg" alt="Flair rooftop terrace at night under strings of fairy lights" loading="lazy"><div class="cap"><h3>The rooftop terrace</h3><p>Evening receptions, birthdays and cocktail parties under the lights.</p></div></div>
-    <div class="venue"><img src="img/garden.jpg" alt="Flair garden marquee laid with round tables and gold chairs" loading="lazy"><div class="cap"><h3>The garden marquee</h3><p>Round tables, dressed chairs and room for a full reception.</p></div></div>
+<section class="story"><div class="wrap">
+  <p class="big">We have cooked for Accra for over fifty years: <mark>wedding receptions for hundreds</mark>, funerals that feed the whole family house, <mark>the office lunch on a busy Friday</mark>, and the students who learned in our kitchen and became <mark>caterers themselves.</mark></p>
+  <div class="stats">
+    <div class="stat"><b data-n="1968">1968</b><span>Founded in Accra</span></div>
+    <div class="stat"><b data-n="204">204</b><span>Google reviews</span></div>
+    <div class="stat"><b>3 in 1</b><span>Catering · Events · Training</span></div>
   </div>
 </div></section>
 
-<section class="school" id="school"><div class="wrap grid">
-  <figure><img src="img/school.jpg" alt="Students learning in the Flair training kitchen" loading="lazy"><figcaption>The Flair kitchen</figcaption></figure>
-  <div class="cert">
-    <div class="kick">Cooking school</div>
-    <h2>Learn to cook the Flair way</h2>
-    <p style="color:var(--mute)">For more than fifty years Flair has trained cooks, caterers and home chefs. Our classes are hands-on, in the same kitchen that serves our events.</p>
-    <ul>
-      <li><b>Cooking classes</b><span>Ghanaian and continental dishes</span></li>
-      <li><b>Pastry &amp; baking</b><span>Meat pies, doughnuts, cakes and more</span></li>
-      <li><b>Summer catering class</b><span>For students and new caterers</span></li>
-    </ul>
-    <a class="btn" id="schoolBtn" target="_blank" rel="noopener">Ask about the next class →</a>
+<section class="occ" id="occasions"><div class="wrap">
+  <div class="head"><div class="kick">Catering</div><h2>every table, <em>every occasion</em></h2></div>
+  <div class="row">
+    <div class="pic"><img src="img/garden.jpg" alt="Flair garden marquee laid for a wedding reception" loading="lazy"></div>
+    <div><h3>Weddings</h3><p>Receptions in our garden or at your venue: buffet or plated, with the small chops guests talk about afterwards.</p>
+      <div class="tags"><span>Buffet or plated</span><span>Small chops</span><span>Our venue or yours</span></div>
+      <a class="btn ghost wa" data-o="a wedding">Ask for a wedding menu →</a></div>
+  </div>
+  <div class="row">
+    <div class="pic"><img src="img/packs2.jpg" alt="Rows of Flair packed meals ready for an event" loading="lazy"></div>
+    <div><h3>Funerals &amp; memorials</h3><p>Large crowds served with care: packed meals by the hundred, delivered and ready on time.</p>
+      <div class="tags"><span>Packed meals</span><span>Large numbers</span><span>Delivery</span></div>
+      <a class="btn ghost wa" data-o="a funeral or memorial">Ask for a menu →</a></div>
+  </div>
+  <div class="row">
+    <div class="pic"><img src="img/jollof.jpg" alt="Flair party jollof with vegetables" loading="lazy" style="object-position:50% 60%"></div>
+    <div><h3>Offices &amp; corporate</h3><p>Daily lunch, meetings, launches and end-of-year parties for your team.</p>
+      <div class="tags"><span>Daily lunch</span><span>Meetings</span><span>End-of-year parties</span></div>
+      <a class="btn ghost wa" data-o="an office or corporate event">Ask for a corporate menu →</a></div>
+  </div>
+  <div class="row">
+    <div class="pic"><img src="img/pastries.jpg" alt="Flair pastries, doughnuts and small chops" loading="lazy" style="object-position:50% 40%"></div>
+    <div><h3>Parties &amp; small chops</h3><p>Birthdays, church events and naming ceremonies: meat pies, doughnuts and party trays from our pastry kitchen.</p>
+      <div class="tags"><span>Meat pies</span><span>Doughnuts</span><span>Party trays</span></div>
+      <a class="btn ghost wa" data-o="a party">Order small chops →</a></div>
   </div>
 </div></section>
 
-<section class="table" id="table"><div class="wrap">
-  <div class="head"><div class="kick">From our kitchen</div><h2>Laid out for your guests</h2><p>Real dishes from Flair events, from buffet platters to packed meals by the hundred.</p></div>
-  <div class="plates">
-    <figure><img src="img/salad.jpg" alt="Flair salad platter" loading="lazy"><figcaption>Garden salad platter</figcaption></figure>
-    <figure><img src="img/jollof.jpg" alt="Flair jollof with vegetables" loading="lazy"><figcaption>Party jollof</figcaption></figure>
-    <figure><img src="img/doughnuts.jpg" alt="Sugared doughnuts by Flair" loading="lazy"><figcaption>Fresh doughnuts</figcaption></figure>
-    <figure><img src="img/packs2.jpg" alt="Rows of Flair packed meals" loading="lazy"><figcaption>Packed meals for events</figcaption></figure>
-    <figure><img src="img/souffle.jpg" alt="Baked custards by Flair" loading="lazy"><figcaption>From the pastry kitchen</figcaption></figure>
-    <figure><img src="img/plate.jpg" alt="Flair plated chicken with salad" loading="lazy"><figcaption>Plated service</figcaption></figure>
-    <figure><img src="img/fine.jpg" alt="Flair seared meat salad" loading="lazy"><figcaption>Chef's special</figcaption></figure>
-    <figure><img src="img/pastries.jpg" alt="Flair pastries and small chops" loading="lazy"><figcaption>Small chops &amp; pastries</figcaption></figure>
+<section class="venue" id="venue">
+  <img class="bg" src="img/rooftop2.jpg" alt="" aria-hidden="true">
+  <div class="in">
+    <div class="pre">Events at Flair</div>
+    <div class="giant">Under the lights</div>
+    <p>Host your event where the food is made: on our rooftop terrace under the fairy lights, or in the garden marquee on Josif Broz Tito Avenue.</p>
+    <div class="vchips"><span>Rooftop terrace</span><span>Garden marquee</span><span>Receptions &amp; parties</span></div>
+    <a class="btn sun wa" data-o="booking a Flair venue">Check a date →</a>
   </div>
-  <div class="quotes">
-    <div class="quote"><p>"First class events centre! Serving delicious food!"</p><b>Stella O. A. · Google review</b></div>
-    <div class="quote"><p>"Delicious food tailored to suit your needs. Excellent service. Clean environment."</p><b>Laura E. L. K. · Google review</b></div>
-    <div class="quote"><p>"Cool and a nice place to get your delicious meals."</p><b>Google review</b></div>
-  </div>
-</div></section>
+</section>
 
-<section class="heritage" id="heritage"><div class="wrap">
-  <div class="kick">Our story</div>
-  <h2>A Ghanaian kitchen since 1968</h2>
-  <div class="years">
-    <div class="year"><b>1968</b><p>Flair is founded by Mrs Barbara Baeta, one of the first privately owned catering companies in Ghana, with its own training school.</p></div>
-    <div class="year"><b>2018</b><p>Fifty years of catering, events and training, and generations of Flair alumni working in kitchens across Ghana.</p></div>
-    <div class="year"><b>Today</b><p>Event catering, packed meals, rooftop and garden venues, and cooking classes at #10 Josif Broz Tito Avenue.</p></div>
+<section class="school" id="school">
+  <svg class="doodle" style="left:3%;top:8%;width:150px" viewBox="0 0 150 120" aria-hidden="true"><path d="M20 70 q55 -60 110 0 M15 70 h120 M30 70 v30 h90 v-30 M75 25 v-12"/></svg>
+  <svg class="doodle" style="right:4%;bottom:8%;width:130px" viewBox="0 0 130 130" aria-hidden="true"><path d="M20 110 l60 -60 M80 50 q20 -30 35 -15 q15 15 -15 35 z M30 30 v40 M40 30 v40 M50 30 v40 M30 70 q10 10 20 0 M40 75 v40"/></svg>
+  <div class="wrap grid">
+    <div>
+      <div class="kick">Training</div>
+      <h2>Learn to cook <em>the Flair way</em></h2>
+      <p>For more than fifty years Flair has trained cooks, caterers and home chefs. Classes are hands-on, in the same kitchen that serves our events.</p>
+      <ul class="lessons">
+        <li>Cooking classes <small>Ghanaian &amp; continental</small></li>
+        <li>Pastry &amp; baking <small>pies, doughnuts, cakes</small></li>
+        <li>Summer catering class <small>for students &amp; new caterers</small></li>
+      </ul>
+      <a class="btn sun wa" data-o="the next cooking class">Ask about the next class →</a>
+    </div>
+    <figure><img src="img/school.jpg" alt="Students in chef's whites at the Flair training kitchen" loading="lazy"><figcaption>the Flair kitchen</figcaption></figure>
   </div>
-  <div class="aerial" role="img" aria-label="The Flair building among the trees of Cantonments"></div>
-</div></section>
+</section>
+
+<div class="marq" aria-label="Google reviews"><div class="track" id="track">
+  <span>"First class events centre! Serving delicious food!"</span><span>"Delicious food tailored to suit your needs. Excellent service."</span>
+  <span>"A place to be, where heavenly foods and unprecedented service are practised."</span><span>"Excellent food, good service, great location."</span>
+  <span>"Cool and a nice place to get your delicious meals."</span>
+</div></div>
 
 <section class="contact" id="contact"><div class="wrap grid">
   <div>
-    <div class="kick">Visit or call</div>
-    <h2>Let's plan your menu</h2>
+    <div class="kick">Contact</div>
+    <h2>let's plan <em>your menu</em></h2>
     <dl>
-      <div><dt>Address</dt><dd>#10 Josif Broz Tito Avenue, Accra</dd></div>
+      <div><dt>Visit</dt><dd>#10 Josif Broz Tito Avenue, Accra</dd></div>
       <div><dt>Call / WhatsApp</dt><dd><a href="tel:+233244485720">024 448 5720</a> · <a href="tel:+233500410740">050 041 0740</a></dd></div>
-      <div><dt>Office</dt><dd><a href="tel:+233302775599">030 277 5599</a></dd></div>
-      <div><dt>Follow</dt><dd><a href="https://www.instagram.com/flairsince1968/" target="_blank" rel="noopener">Instagram @flairsince1968</a></dd></div>
-      <div><dt>Hours</dt><dd>Open until 5 pm · events by arrangement</dd></div>
+      <div><dt>Office</dt><dd><a href="tel:+233302775599">030 277 5599</a> · <a href="https://www.instagram.com/flairsince1968/" target="_blank" rel="noopener">Instagram @flairsince1968</a></dd></div>
     </dl>
+    <iframe loading="lazy" title="Map: Flair Catering, Josif Broz Tito Avenue" src="https://www.google.com/maps?q=5.576484,-0.1813653&z=16&output=embed"></iframe>
   </div>
-  <iframe loading="lazy" title="Map: Flair Catering, Josif Broz Tito Avenue" src="https://www.google.com/maps?q=5.576484,-0.1813653&z=16&output=embed"></iframe>
+  <form class="slip" id="slip">
+    <h3>Menu request</h3>
+    <p>Fill this in and it opens WhatsApp with your request ready to send.</p>
+    <label>Occasion<select name="o"><option>Wedding</option><option>Funeral / memorial</option><option>Office lunch / corporate</option><option>Birthday / party</option><option>Church event</option><option>Cooking class</option></select></label>
+    <div class="two"><label>Guests<input name="g" type="number" min="1" placeholder="e.g. 150"></label><label>Date<input name="d" type="date"></label></div>
+    <label>Venue<select name="v"><option>Flair rooftop terrace</option><option>Flair garden marquee</option><option>My own venue</option><option>Delivery only</option></select></label>
+    <label>Your name<input name="n" placeholder="Name" required></label>
+    <button class="btn" type="submit" style="width:100%;justify-content:center;margin-top:6px">Send menu request on WhatsApp →</button>
+  </form>
 </div></section>
 
-<footer><div class="wrap"><div>© Flair Catering Services Ltd · Catering · Events · Training since 1968</div><div>#10 Josif Broz Tito Avenue, Accra</div></div></footer>
+<footer><div class="wrap"><span class="wm">flair</span><div>© Flair Catering Services Ltd · Catering · Events · Training since 1968</div><div>#10 Josif Broz Tito Avenue, Accra</div></div></footer>
 
 <script>
 (function () {
-  const WA = '233244485720';
-  const $ = id => document.getElementById(id);
+  const WA = '233244485720', $ = id => document.getElementById(id);
   const mb = $('menuBtn'), dr = $('drawer');
   mb.addEventListener('click', () => { const o = dr.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
   dr.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { dr.classList.remove('open'); mb.setAttribute('aria-expanded', false); }));
-  const bump = () => { if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.fromTo('#card', { rotateX: -8 }, { rotateX: 0, duration: .5, ease: 'back.out(3)' }); };
-  const pick = (box, out) => box.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return;
-    box.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); $(out).textContent = b.textContent; bump(); });
-  pick($('occ'), 'cOcc'); pick($('sty'), 'cS');
-  $('guests').addEventListener('input', e => { $('gOut').textContent = e.target.value; $('cG').textContent = e.target.value; });
-  $('date').addEventListener('change', e => { const d = new Date(e.target.value + 'T00:00'); $('cD').textContent = isNaN(d) ? 'To be confirmed' : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }); bump(); });
-  $('venue').addEventListener('change', e => { $('cV').textContent = e.target.value; bump(); });
-  $('send').addEventListener('click', () => {
-    const t = `Hello Flair, I'd like to plan an event.\nOccasion: ${$('cOcc').textContent}\nGuests: ${$('cG').textContent}\nStyle: ${$('cS').textContent}\nDate: ${$('cD').textContent}\nVenue: ${$('cV').textContent}`;
+  document.querySelectorAll('.wa').forEach(a => { a.href = `https://wa.me/${WA}?text=` + encodeURIComponent(`Hello Flair, I'd like to ask about ${a.dataset.o}.`); a.target = '_blank'; a.rel = 'noopener'; });
+  const tr = $('track'); tr.innerHTML += tr.innerHTML;   // seamless marquee
+  $('slip').addEventListener('submit', e => {
+    e.preventDefault(); const f = e.target; const d = f.d.value ? new Date(f.d.value + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'to be confirmed';
+    const t = `Hello Flair, I'd like a menu.\nOccasion: ${f.o.value}\nGuests: ${f.g.value || '-'}\nDate: ${d}\nVenue: ${f.v.value}\nName: ${f.n.value}`;
     window.open(`https://wa.me/${WA}?text=` + encodeURIComponent(t), '_blank');
   });
-  $('schoolBtn').href = `https://wa.me/${WA}?text=` + encodeURIComponent("Hello Flair, I'd like to know about your next cooking class.");
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
@@ -365,23 +319,21 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 (function () {
   if (!window.gsap) return;
   gsap.registerPlugin(ScrollTrigger);
-  const mm = gsap.matchMedia();
-  mm.add("(prefers-reduced-motion: no-preference) and (min-width: 901px)", () => {
-    // the menu starts folded shut over the cover, then opens: left panel swings out, then right
-    gsap.timeline({ delay: .4 })
-      .from('.hero .lede > *', { y: 20, opacity: 0, duration: .6, stagger: .1 })
-      .from('.panel.l', { rotateY: 178, duration: 1.1, ease: 'power3.inOut' }, .5)
-      .from('.panel.r', { rotateY: -178, duration: 1.1, ease: 'power3.inOut' }, .9)
-      .from('.panel.l > *, .panel.r > *', { opacity: 0, duration: .4, stagger: .04 }, 1.6);
-  });
-  mm.add("(prefers-reduced-motion: no-preference) and (max-width: 900px)", () => {
-    gsap.from('.panel.l, .panel.r', { rotateX: -80, opacity: 0, duration: .9, stagger: .2, ease: 'power3.out', delay: .4 });
-  });
-  mm.add("(prefers-reduced-motion: no-preference)", () => {
-    gsap.from('.venue', { y: 40, opacity: 0, duration: .8, stagger: .15, scrollTrigger: { trigger: '.vgrid', start: 'top 85%', once: true } });
-    gsap.from('.plates figure', { y: 30, opacity: 0, rotate: () => gsap.utils.random(-3, 3), duration: .6, stagger: .06, scrollTrigger: { trigger: '.plates', start: 'top 85%', once: true } });
-    gsap.from('.year', { y: 30, opacity: 0, duration: .6, stagger: .15, scrollTrigger: { trigger: '.years', start: 'top 85%', once: true } });
-    gsap.to('.venues', { backgroundPosition: '6px 4px, 23px 15px', duration: 2.4, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    gsap.timeline({ delay: .2 })
+      .from('.stagewm .big', { yPercent: 30, opacity: 0, duration: 1, ease: 'power4.out' })
+      .from('#plate', { scale: .3, rotate: -120, opacity: 0, duration: 1.2, ease: 'back.out(1.4)' }, .35)
+      .from('.note', { opacity: 0, y: 10, duration: .5, stagger: .2 }, 1.2)
+      .from('.hero .under > *, .hero .corner', { y: 20, opacity: 0, duration: .6, stagger: .1 }, .9);
+    gsap.to('#plate img', { rotate: 360, duration: 90, repeat: -1, ease: 'none' });
+    gsap.to('#plate', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    document.querySelectorAll('.stat b[data-n]').forEach(b => { const n = +b.dataset.n, o = { v: n === 1968 ? 1900 : 0 };
+      gsap.to(o, { v: n, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: b, start: 'top 85%', once: true }, onUpdate: () => b.textContent = Math.round(o.v) }); });
+    gsap.from('.story p.big', { y: 30, opacity: 0, duration: .9, scrollTrigger: { trigger: '.story', start: 'top 75%', once: true } });
+    gsap.utils.toArray('.row').forEach(r => gsap.from(r.children, { y: 40, opacity: 0, duration: .8, stagger: .15, scrollTrigger: { trigger: r, start: 'top 80%', once: true } }));
+    gsap.from('.venue .giant', { scale: .85, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.venue', start: 'top 70%', once: true } });
+    gsap.to('.venue img.bg', { yPercent: 10, scale: 1.08, ease: 'none', scrollTrigger: { trigger: '.venue', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.from('.lessons li', { x: -20, opacity: 0, duration: .5, stagger: .15, scrollTrigger: { trigger: '.lessons', start: 'top 85%', once: true } });
   });
 })();
 </script>
